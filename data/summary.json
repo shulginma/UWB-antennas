@@ -1,0 +1,38 @@
+{
+  "source": "VID_20261130_162708_compross.mp4",
+  "confirmed_timeline": true,
+  "stop_count": 11,
+  "stop_frames": 132,
+  "final_P_frames": 1,
+  "balanced_stop_mape_pct": 11.00373545313772,
+  "pooled_stop_mape_pct": 11.355718797453322,
+  "pooled_mae_m": 4.174556897136156,
+  "pooled_rmse_m": 4.382085110305752,
+  "within_5_pct": 4.545454545454546,
+  "within_10_pct": 29.545454545454547,
+  "stop_mape_min_pct": 3.4019363637072626,
+  "stop_mape_max_pct": 14.78032051739881,
+  "preserved_files": [
+    {
+      "file": "01_distance_over_time.png",
+      "sha256": "6133a3b135472ade32bb7772d8cdb03fde803ee3132726837aade9fa6c89f61e"
+    },
+    {
+      "file": "01_distance_over_time.svg",
+      "sha256": "c04f4474d4c2efde41ba2757adf6fe1b11490f0c1aa813bd57ddbbfefad2ba78"
+    },
+    {
+      "file": "04_reading_distribution.png",
+      "sha256": "464ffd78fbf8c95325e901014d669e3cd2c20e1ae6c7d9c8a0f98d455db6e32d"
+    },
+    {
+      "file": "04_reading_distribution.svg",
+      "sha256": "ee50e315204cbeeaa2058e5dd59a9aee2e8a76b6aa40024efe41c16f941a315e"
+    }
+  ],
+  "excluded_graph_numbers": [
+    2,
+    5
+  ],
+  "stop_edge_trim_s": 0.4
+}
