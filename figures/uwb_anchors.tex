@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=0.93cm,y=0.90cm,>=stealth,font=\small]
+\draw[->,thick] (0,0)--(8.35,0) node[right]{$s$};
+\draw[dashed] (2.5,0)--(2.5,2) node[midway,right]{$h_1$};
+\draw[dashed] (7,0)--(7,2) node[midway,right]{$h_2$};
+\draw[blue!55!black,thick] (.6,0)--(2.5,2)--(4.4,0) node[midway,right]{$d_1$};
+\draw[teal!75!black,thick] (4.4,0)--(7,2) node[midway,above left]{$d_2$};
+\draw[gray,dotted,thick] (.6,0)--(7,2);
+\foreach \x/\lab in {.6/s_-,2.5/s_1,4.4/s_+,7/s_2}{\fill (\x,0) circle (1.55pt) node[below=2pt]{$\lab$};}
+\foreach \x/\lab in {2.5/1,7/2}{\fill (\x,2) circle (2pt) node[above=2pt]{Метка \lab};}
+\end{tikzpicture}
