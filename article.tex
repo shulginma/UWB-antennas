@@ -55,7 +55,7 @@
 
 Спутниковые навигационные системы обеспечивают координатную привязку на открытых участках, однако в городской застройке их работа осложняется экранированием и отражениями сигналов. Одометрические и инерциальные средства поддерживают оценку движения при недоступности внешних ориентиров, но требуют периодической коррекции накопленной ошибки. Поэтому практический интерес представляют локальные опорные источники, положение которых известно и может быть связано с цифровой картой маршрута~\paircite{ref1}{ref2}.
 
-В качестве ориентиров рассмотрим стационарные сверхширокополосные радиомодули (UWB). Координаты каждого модуля можно заранее связать с картой пути. Бортовой модуль измеряет расстояния до доступных ориентиров. Для выбора мест установки нужно знать, какие положения вагона различимы по этим расстояниям и как долго сохраняется связь с каждой меткой. Ответ на первый вопрос даёт геометрия пути, а для второго нужны полевые измерения.
+В качестве ориентиров рассмотрим стационарные сверхширокополосные радиомодули (с англ. Ultra-Wideband, UWB). Координаты каждого модуля можно заранее связать с картой пути. Бортовой модуль измеряет расстояния до доступных ориентиров. Для выбора мест установки нужно знать, какие положения вагона различимы по этим расстояниям и как долго сохраняется связь с каждой меткой. Ответ на первый вопрос даёт геометрия пути, а для второго нужны полевые измерения.
 
 Цель работы — установить, когда измеренная дальность однозначно задаёт продольную координату на известном участке, и оценить по полевым данным, как отклонение дальности меняет расчётное положение на прямой. Для этого получено решение обратной задачи и разобраны контрольные точки на двух параллельных прямых стадиона. Второй опыт посвящён перерывам в получении дальностей при удалении от метки. Трамвайный путь служит примером применения модели. В обоих опытах переносную плату перемещали пешком.
 
@@ -81,7 +81,7 @@
 
 \subsection{Дифференциальная и фазовая спутниковая навигация}
 
-Дифференциальные поправки, RTK, PPP и связанные с ними способы точного позиционирования повышают качество спутникового решения. В зависимости от подхода используются данные опорных станций, точные орбиты и часы, фазовые наблюдения и дополнительные модели ошибок.
+Дифференциальные поправки, кинематика реального времени и точное точечное позиционирование повышают точность спутникового решения. В зависимости от метода используют данные опорных станций, уточнённые параметры орбит и часов спутников, фазовые наблюдения и модели погрешностей.
 
 Эти решения важны как для эксплуатации, так и для создания контрольной координатной привязки при испытаниях. Однако поправки не устраняют сам факт экранирования спутников и не гарантируют корректность сильно искажённых локальными отражениями наблюдений. Следует отдельно учитывать доступность поправок, время получения требуемого режима решения и восстановление после потери сопровождения сигнала. Для рельсового транспорта Европейское космическое агентство исследует способы учёта местных помех при совместной обработке спутниковых и бортовых измерений~\cite{ref3}.
 
@@ -167,7 +167,7 @@ RFID позволяет идентифицировать пассивные, п�
 
 Для трамвая отдельный интерес представляет использование самих рельсов как протяжённых ориентиров. Изображение пути сопоставляется с его геометрией на карте, что позволяет уточнять положение и ориентацию вагона.
 
-В работе~\cite{ref13} рассмотрены два способа сопоставления изображения рельсового пути с цифровой картой. В первом случае сравнивали области изображения по отношению площади пересечения к площади объединения (IoU). Во втором оценивали расхождение линий. Авторы использовали в том числе данные трамвайных маршрутов Санкт-Петербурга.
+В работе~\cite{ref13} рассмотрены два способа сопоставления изображения рельсового пути с цифровой картой. В первом случае сравнивали области изображения по отношению площади пересечения к площади объединения (с англ. Intersection over Union, IoU). Во втором оценивали расхождение линий. Авторы использовали в том числе данные трамвайных маршрутов Санкт-Петербурга.
 
 На длинной прямой при смещении камеры вдоль пути очертания рельсов в кадре могут почти не измениться. В кривой смещение меняет видимый изгиб пути. Для дальномера аналогичный вопрос ставится иначе. Насколько изменится расстояние до неподвижной метки, если вагон проедет ещё один метр?
 
@@ -197,7 +197,7 @@ Wi-Fi может использоваться для определения бл
 
 \subsection{Bluetooth-позиционирование}
 
-Простейшие BLE-маяки позволяют определять близость или оценивать положение по уровню сигнала. Такой подход может быть полезен для обнаружения зоны остановки, но уровень сигнала зависит не только от расстояния.
+Маяки Bluetooth с низким энергопотреблением позволяют оценить близость к ориентиру по уровню принятого сигнала. По этому признаку можно определить въезд в зону остановки. На уровень сигнала влияют также препятствия и отражения от окружающих объектов.
 
 При измерении угла прихода сигнала антенную решётку устанавливают на приёмной стороне, а при измерении угла отправления — на передающей~\cite{ref17}. Другой режим предусматривает зондирование радиоканала. Дальность оценивают по фазе, времени двустороннего обмена или сочетанию этих величин~\cite{ref18}.
 
@@ -265,9 +265,9 @@ Wi-Fi может использоваться для определения бл
 
 В проектах по созданию цифровых карт железных дорог распознанные ориентиры связывают с геометрией пути~\paircite{ref14}{ref15}. В работе~\cite{ref26} изучали совместное использование спутниковой навигации, бортовых датчиков и цифровых карт. В программном комплексе для локализации поездов~\cite{ref27} предусмотрена обработка бортовых измерений и геоданных рельсовой сети. В предлагаемой модели карта задаёт множество точек, для которых вычисляют ожидаемую дальность.
 
-Для привязки к карте важна разница между обнаружением ориентира и его идентификацией. В работе~\cite{ref28} детектор находил знак пешеходного перехода, но иногда ошибался при определении его вида. На маршруте с несколькими похожими знаками для выбора конкретного ориентира требуется дополнительная информация о положении вагона.
+При привязке к карте приходится отличать обнаружение ориентира от его идентификации. В работе~\cite{ref28} на дневных и ночных снимках отдельно оценивали локализацию дорожных знаков в кадре и определение их класса. Из двух испытанных моделей лучшие результаты показала модифицированная сеть YOLOv3. Для привязки вагона к маршруту после распознавания знака остаётся выбрать соответствующий ему объект на карте.
 
-В исследовании~\cite{ref29} сопоставлялись методы распознавания повторного прохождения участка по лидарным данным. Лучший из рассмотренных методов испытывал затруднения на длинных маршрутах с редкими пересечениями. Стационарной радиометке можно заранее присвоить уникальный идентификатор. Это устраняет неопределённость при выборе ориентира, но по одной дальности по-прежнему приходится различать две стороны от его проекции.
+В исследовании~\cite{ref29} по видеопоследовательности с одной камеры строили карту дорожной сцены в проекции сверху. В приведённом сравнении модель Cross-View точнее воспроизводила границы объектов, чем MonoLayout. Такая карта описывает окружение машины. Для перехода к продольной координате требуется связать локальную карту с маршрутом. У стационарной радиометки эта связь задаётся заранее через идентификатор и координаты установки.
 
 \subsection{Выводы по обзору и обоснование использования UWB-меток маршрута}
 
@@ -325,7 +325,7 @@ J(s)&=\sum_{i\in\mathcal I_k}w_i[z_i-d_i(s)]^2,\quad w_i=\sigma_i^{-2},\label{eq
 d_i(s)&=\sqrt{(s-s_i)^2+h_i^2},\label{eq:straight}\\
 s&=s_i\pm\sqrt{z_i^2-h_i^2}.\label{eq:inv}
 \end{align}
-При $z_i>h_i$ проверяют принадлежность обоих корней интервалу $\mathcal S_k$. Если допустимы оба, дальность не определяет сторону проекции. При $z_i=h_i$ корни совпадают в проекции метки. Если проекция лежит вне участка, этот корень исключается. При $0\leq z_i<h_i$ точного решения нет. В последнем случае минимум квадрата невязки достигается в ближайшей к $s_i$ точке допустимого интервала. Остаточную невязку необходимо сохранить для контроля качества. На рис.~\ref{fig:anchors} показано, как вторая метка позволяет различить симметричные положения.
+При $z_i>h_i$ проверяют принадлежность обоих корней интервалу $\mathcal S_k$. Если допустимы оба, дальность не определяет сторону проекции. При $z_i=h_i$ корни совпадают в проекции метки. Если проекция лежит вне участка, этот корень исключается. При $0\leq z_i<h_i$ точного решения нет. В последнем случае минимум квадрата невязки достигается в ближайшей к $s_i$ точке допустимого интервала. Остаточную невязку необходимо сохранить для контроля качества. На рис.~\ref{fig:anchors} показано, как вторая метка позволяет различить симметричные положения. Пунктиром показано расстояние от $s_-$ до второй метки.
 
 \begin{figure}[htbp]
 \centering
@@ -339,7 +339,7 @@ s&=s_i\pm\sqrt{z_i^2-h_i^2}.\label{eq:inv}
 \foreach \x/\lab in {.6/s_-,2.5/s_1,4.4/s_+,7/s_2}{\fill (\x,0) circle (1.55pt) node[below=2pt]{$\lab$};}
 \foreach \x/\lab in {2.5/1,7/2}{\fill (\x,2) circle (2pt) node[above=2pt]{Метка \lab};}
 \end{tikzpicture}
-\caption{Точки $s_-$ и $s_+$ равноудалены от первой метки. До второй метки расстояния различны. Пунктиром показана дальность от $s_-$ до второй метки.}\label{fig:anchors}
+\caption{Точки $s_-$ и $s_+$ равноудалены от первой метки}\label{fig:anchors}
 \end{figure}
 
 \subsection{Две метки на прямом участке}
@@ -388,7 +388,7 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
 
 Проведены два полевых опыта с двумя платами на базе Qorvo DW3000. В первом опыте при обходе размеченного маршрута изменялись дальность и направление на неподвижную плату. На остановках показания сопоставлялись с расчётными расстояниями. Во втором опыте исследовалось получение дальномерных показаний при увеличении удаления между платами на открытом маршруте.
 
-Исходный текст статьи и рисунки размещены в репозитории автора \url{https://github.com/shulginma/UWB-antennas}. Набор данных первого опыта доступен по адресу \url{https://github.com/shulginma/UWB-antennas/tree/main/data}. Для воспроизведения сводных оценок используется файл \href{https://github.com/shulginma/UWB-antennas/blob/87d1d03dd17fae8729c49cc73dc0e447e27b2e6d/data/stop_frame_errors.csv}{\texttt{stop\_frame\_errors.csv}}. Каждая строка содержит обозначение остановки, время, показание и опорное расстояние. Для численного сопоставления во втором опыте использованы четыре пары значений из табл.~\ref{tab:embankment-checks}.
+Исходный текст статьи и рисунки размещены в репозитории автора~\cite{ref30}. Набор данных первого опыта опубликован отдельно в разделе репозитория~\cite{ref31}. Для воспроизведения сводных оценок используется таблица остановок первого опыта. Каждая строка содержит обозначение остановки, время, показание и опорное расстояние. Для численного сопоставления во втором опыте использованы четыре пары значений из табл.~\ref{tab:embankment-checks}.
 
 \subsection{Опыт 1. Отклонения дальномерных показаний на размеченной траектории}
 \label{subsec:stadium}
@@ -399,12 +399,12 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
 
 При движении против часовой стрелки вдоль внутренней границы дорожки выдерживался отступ приблизительно 0,30~м. Обход начинался рядом с неподвижной платой в точке $P$ и завершался возвращением к ней. Остановки выполнялись у контрольных отметок: у границ баскетбольной площадки, на концах длинных прямых, перед криволинейными участками и после них, а также на концах коротких боковых прямых. Всего выделено 12 участков движения и 11 остановок. В ходе опыта были собраны дальномерные показания плат.
 
-Схема размещения неподвижной платы, контрольных точек и направления движения приведена на рис.~\ref{fig:stadium-scheme}. Положение переносной платы на остановках определялось по контрольным отметкам, что позволяло сопоставлять измеренную дальность с расчётным расстоянием. Для каждой остановки в табл.~\ref{tab:control} приведены число отсчётов, опорная дальность, медиана и средняя абсолютная процентная ошибка.
+Схема размещения неподвижной платы, контрольных точек и направления движения приведена на рис.~\ref{fig:stadium-scheme}. Звёздочкой обозначена неподвижная плата $M$, точкой $P$ — начало и конец обхода. Цифрами отмечены участки движения. Положение переносной платы на остановках определялось по контрольным отметкам, что позволяло сопоставлять измеренную дальность с расчётным расстоянием. Для каждой остановки в табл.~\ref{tab:control} приведены число отсчётов, опорная дальность, медиана и средняя абсолютная процентная ошибка.
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=0.85\textwidth]{figures/stadium_scheme.pdf}
- \caption{Схема первого опыта: $M$ — неподвижная плата, $P$ — начало и конец обхода, буквами обозначены контрольные точки, цифрами — участки движения. Стрелки показывают направление обхода против часовой стрелки. Форма криволинейных участков и контуры площадок показаны условно.}
+\caption{Схема первого опыта}
  \label{fig:stadium-scheme}
 \end{figure*}
 
@@ -427,12 +427,12 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
 
  При обработке остановок с каждого края интервала исключали по 0,4~с, чтобы уменьшить влияние переходных перемещений. В выборку вошли 132 показания на 11 остановках. Финишный отсчёт в $P$ рассматривался отдельно.
 
-На рис.~\ref{fig:stadium-distances} все отобранные показания за обход совмещены с опорными расстояниями в контрольных точках. По горизонтали показан порядковый номер отсчёта на сетке 0,2~с. Опорные значения нанесены на интервалах остановок; между ними непрерывная опорная кривая не задавалась, поскольку точное положение переносной платы при движении независимо не определялось.
+На рис.~\ref{fig:stadium-distances} показания на 462 отобранных кадрах совмещены с опорными расстояниями в контрольных точках. По горизонтали показан порядковый номер отсчёта на сетке 0,2~с. Опорные значения нанесены на интервалах остановок; между ними непрерывная опорная кривая не задавалась, поскольку точное положение переносной платы при движении независимо не определялось. Ромб обозначает опорную дальность в точке $P$. Пропуски оставлены без интерполяции.
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=0.86\textwidth]{figures/stadium_distances.pdf}
- \caption{Совмещённый график всех 462 отобранных дальномерных показаний за обход и опорных расстояний на остановках. Ромб обозначает опорное расстояние в финишной точке $P$. Пропуски не заполнялись интерполяцией.}
+\caption{Совмещённый график дальномерных показаний за обход и опорных расстояний на остановках}
  \label{fig:stadium-distances}
 \end{figure*}
 
@@ -447,7 +447,7 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
  \operatorname{MAPE}_i=\frac{100\%}{n_i}\sum_{j=1}^{n_i}\frac{|r_{ij}-d_i|}{d_i}.
  \label{eq:mape}
 \end{equation}
-При усреднении по остановкам каждой точке присваивали одинаковый вес. При объединении всех отсчётов вес остановки пропорционален числу сохранённых показаний. Сравнение точек приведено на рис.~\ref{fig:stadium-accuracy}.
+При усреднении по остановкам каждой точке присваивали одинаковый вес. При объединении всех отсчётов вес остановки пропорционален числу сохранённых показаний. Сравнение точек приведено на рис.~\ref{fig:stadium-accuracy}. Штриховая линия показывает среднее по остановкам. Заштрихованный столбец $P$ соответствует одному финишному отсчёту, исключённому из среднего.
 
 \begin{table*}[!t]
  \centering
@@ -491,7 +491,7 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=0.93\textwidth]{figures/stadium_accuracy.pdf}
- \caption{Средняя абсолютная процентная ошибка на 11 остановках в порядке обхода. Штриховая линия соответствует среднему по остановкам 11,00\%. Заштрихованный столбец $P$ показывает абсолютную процентную ошибку одного финишного отсчёта и в среднее не входит. Меньшее значение соответствует меньшему отклонению от опорного значения.}
+\caption{Средняя абсолютная процентная ошибка на остановках в порядке обхода}
  \label{fig:stadium-accuracy}
 \end{figure*}
 
@@ -524,24 +524,24 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
 \begin{figure}[!ht]
  \centering
  \includegraphics[width=0.95\columnwidth]{figures/embankment_route.pdf}
- \caption{Маршрут второго опыта на картографической подложке из подготовленной интерактивной карты. $A$ — неподвижная плата у лестницы пешеходного моста, $B$ — конечная точка у воды. Красная линия показывает приблизительную траекторию движения, пунктир — прямую между концами маршрута.}
+\caption{Маршрут второго опыта на набережной Москвы-реки}
  \label{fig:embankment-route}
 \end{figure}
 
-Траектория нанесена на интерактивную карту (рис.~\ref{fig:embankment-route}). Для выбранной точки на ней рассчитываются расстояние от неподвижной платы по прямой и длина пути вдоль линии маршрута. Начальная и конечная точки служат опорными для оценки общей дальности.
+На рис.~\ref{fig:embankment-route} точка $A$ соответствует положению неподвижной платы у лестницы моста, точка $B$ — концу маршрута у воды. Красной линией показана приближённая траектория движения, пунктиром — отрезок между её концами.
 
 \subsubsection{Движение и доступность дальномерных показаний}
 
 Для рассматриваемого прохода начальное удаление переносной платы по карте составляло приблизительно 498,7~м, конечное — около 598,5~м. В начале прохода и после его завершения выполнялись стоянки. При удалении от неподвижной платы дополнительно выполнялись три остановки для поиска сигнала. В первом интервале выраженного сбоя перемещение было незначительным. Во втором интервале сбоя среди фоновых выбросов сохранялись отдельные числовые показания, продолжавшие общую тенденцию роста дальности.
 
-На рис.~\ref{fig:embankment-movement} числовые показания совмещены с кусочно-линейной моделью изменения дальности. Начальное и конечное значения закреплены на картографических отметках 498,7 и 598,5~м. Горизонтальные участки соответствуют стоянкам. 
+На рис.~\ref{fig:embankment-movement} числовые показания совмещены с кусочно-линейной моделью изменения дальности. Начальное и конечное значения закреплены на картографических отметках 498,7 и 598,5~м. Голубым выделены стоянки, которым соответствуют горизонтальные отрезки модели, розовым — интервалы сбоя. На графике сохранены числовые выбросы.
 
 Соседние участки соединены без разрывов. После последней остановки поиска и до окончательной остановки дальность линейно увеличивается от 539,95 до 598,50~м.
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=0.93\textwidth]{figures/embankment_movement.pdf}
-\caption{Дальность при движении по набережной. Линия соответствует кусочно-линейной модели. Голубым выделены стоянки, розовым — интервалы сбоя. На графике сохранены все числовые показания, включая выбросы.}
+\caption{Дальномерные показания и кусочно-линейная модель движения по набережной}
  \label{fig:embankment-movement}
 \end{figure*}
 
@@ -586,11 +586,11 @@ K=\left|\frac{ds}{dd}\right|=\sqrt{1+\frac{h_i^2}{x^2}},\qquad
 
 Фрагмент с непрерывной временной шкалой заканчивается на картографической отметке 598,5~м. При дальнейшем удалении связь прервалась. Расстояние между концами полного маршрута характеризует его геометрию. Для оценки дальности устойчивого обмена нужны повторные проходы с регистрацией всех попыток связи.
 \subsection{Реконструкция положения по данным первого опыта}
-Две прямые стадиона позволяют сравнить результаты обращения дальности на разном удалении от метки. На рис.~\ref{fig:inv} сопоставлены два случая. В первом использована медиана на остановке напротив метки, во втором задано одинаковое отклонение дальности на обеих прямых.
+Две прямые стадиона позволяют сравнить результаты обращения дальности на разном удалении от метки. На рис.~\ref{fig:inv} сопоставлены два случая. Слева использована медиана на остановке напротив метки, справа задано одинаковое отклонение дальности на обеих прямых.
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=.98\textwidth]{figures/uwb_geometry.pdf}
-\caption{Обращение дальности на прямых стадиона. Слева показаны два решения для медианы в $P'$. Справа приведён расчёт при одинаковом положительном отклонении дальности. Точками отмечены значения при продольном удалении 20~м.}
+\caption{Восстановление продольной координаты на двух прямых стадиона}
 \label{fig:inv}
 \end{figure*}
 \subsubsection{Расчёт на двух прямых}
@@ -663,35 +663,38 @@ D=\sqrt{x^2+2\delta\sqrt{x^2+h^2}+\delta^2}-x.
 
 На набережной последовательность показаний прерывалась даже на участках, где плата продолжала выдавать отдельные числовые значения. По такому проходу можно выделить интервалы сбоя. Для определения шага установки меток на трамвайной линии потребуется одновременная регистрация дальностей до нескольких ориентиров и независимой координаты вагона.
 \begin{thebibliography}{99}
-\bibitem{ref1} GPS.gov. GPS Accuracy [Электронный ресурс]. — URL: \url{https://archive.gps.gov/systems/gps/performance/accuracy/} (дата обращения: 17.12.2026).
-\bibitem{ref2} Deutsche Bahn, Digitale Schiene Deutschland. Sensors for relative and total Localisation [Электронный ресурс]. — URL: \url{https://digitale-schiene-deutschland.de/en/sensors-for-relative-and-total-localisation} (дата обращения: 17.12.2026).
-\bibitem{ref3} ESA NAVISP. Managing GNSS Local Effects in the Railway Environment for Advanced Safe Train Positioning [Электронный ресурс]. — URL: \url{https://navisp.esa.int/project/111-managing-gnss-local-effects-in-the-railway-environment-for-advanced-safe-train-positioning} (дата обращения: 17.12.2026).
-\bibitem{ref4} \href{https://doi.org/10.5370/KIEE.2025.74.1.170}{Park S.-W., Jeon H., Hwang H.-C., Kwak J.-H. Development of a Localization System for a Self-Driving Tram Vehicle // Transactions of the Korean Institute of Electrical Engineers. — 2025. — Vol. 74, no. 1. — P. 170–177. — DOI 10.5370/KIEE.2025.74.1.170.}
-\bibitem{ref5} Europe's Rail. Satellite positioning set to enhance train localisation [Электронный ресурс]. — URL: \url{https://rail-research.europa.eu/solutions-catalogue/satellite-positioning-set-to-enhance-train-localisation/} (дата обращения: 17.12.2026).
-\bibitem{ref6} Frauscher. Frauscher axle counters: reliable track vacancy detection [Электронный ресурс]. — URL: \url{https://www.frauscher.com/en/solutions/train-detection-system/track-vacancy-detection} (дата обращения: 17.12.2026).
-\bibitem{ref7} European Commission. Subsystems and Constituents of the ERTMS [Электронный ресурс]. — URL: \url{https://transport.ec.europa.eu/transport-modes/rail/ertms/what-ertms-and-how-does-it-work/subsystems-and-constituents-ertms_en} (дата обращения: 17.12.2026).
-\bibitem{ref8} \href{https://doi.org/10.3390/s22062401}{Olaby O., Hamadache M., Soper D. et al. Development of a Novel Railway Positioning System Using RFID Technology // Sensors. — 2022. — Vol. 22, no. 6. — Art. 2401. — DOI 10.3390/s22062401.}
-\bibitem{ref9} \href{https://doi.org/10.1177/09544097231176464}{Jung H.-S., Eschmann F., Schindler C. Experimental investigation on RFID-odometer-based localization of an automated shunting vehicle // Proceedings of the Institution of Mechanical Engineers, Part F: Journal of Rail and Rapid Transit. — 2024. — Vol. 238, no. 1. — P. 14–23. — DOI 10.1177/09544097231176464.}
-\bibitem{ref10} DLR. IMPACT: Determining the position of trains using a magnetic field [Электронный ресурс]. — URL: \url{https://www.dlr.de/en/kn/research-transfer/projects/next-generation-train/impact} (дата обращения: 17.12.2026).
-\bibitem{ref11} \href{https://doi.org/10.33012/2026.20856}{Siebler B. et al. Railway Localization with Magnetic Field Distortions: Calibration, Sensor Fusion, and Evaluation // Proceedings of ION GNSS+ 2026. — 2026. — P. 872–880. — DOI 10.33012/2026.20856.}
-\bibitem{ref12} European Commission. Decision 2006/679/EC of 28 March 2006. Official Journal of the European Union. L 284, 16.10.2006. Annex B, LZB, p. 95 [Электронный ресурс]. — URL: \url{https://www.legislation.gov.uk/eudn/2006/679/pdfs/eudn_20060679_adopted_en.pdf} (дата обращения: 17.12.2026).
-\bibitem{ref13} \href{https://doi.org/10.17586/2226-1494-2025-25-4-771-779}{Али Б., Садеков Р. Н. Оценка точности позиционирования трамвая в кривых на основе данных карты и сегментированных изображений // Научно-технический вестник информационных технологий, механики и оптики. — 2025. — Т. 25, № 4. — С. 771–779. — DOI 10.17586/2226-1494-2025-25-4-771-779.}
-\bibitem{ref14} Deutsche Bahn. Sensors4Rail [Электронный ресурс]. — URL: \url{https://digitale-schiene-deutschland.de/en/projects/Sensors4Rail} (дата обращения: 17.12.2026).
-\bibitem{ref15} Deutsche Bahn. Digital Register [Электронный ресурс]. — URL: \url{https://digitale-schiene-deutschland.de/en/projects/DigitalRegister} (дата обращения: 17.12.2026).
-\bibitem{ref16} Android Developers. Wi-Fi location: ranging with RTT [Электронный ресурс]. — URL: \url{https://developer.android.com/develop/connectivity/wifi/wifi-rtt} (дата обращения: 17.12.2026).
-\bibitem{ref17} MathWorks. Bluetooth Location and Direction Finding. Bluetooth Toolbox [Электронный ресурс]. — URL: \url{https://www.mathworks.com/help/bluetooth/ug/bluetooth-direction-finding.html} (дата обращения: 17.12.2026).
-\bibitem{ref18} Silicon Labs. Bluetooth Channel Sounding [Электронный ресурс]. — URL: \url{https://www.silabs.com/wireless/bluetooth/channel-sounding} (дата обращения: 17.12.2026).
-\bibitem{ref19} MathWorks. NR Positioning Using PRS. 5G Toolbox [Электронный ресурс]. — URL: \url{https://www.mathworks.com/help/5g/ug/nr-prs-positioning.html} (дата обращения: 17.12.2026).
-\bibitem{ref20} FiRa Consortium. FiRa Certification Program: UWB Interop and Compliance [Электронный ресурс]. — URL: \url{https://www.firaconsortium.org/certifications/certification-program} (дата обращения: 17.12.2026).
-\bibitem{ref21} Decawave. APS006. Channel Effects on Communications Range and Time Stamp Accuracy in DW1000 Based Systems. Version 1.03, 18 July 2018 [Электронный ресурс]. — URL: \url{https://forum.qorvo.com/uploads/short-url/bVkGY18xEsijUq0OAm6iU64JeqF.pdf} (дата обращения: 17.12.2026).
-\balance \bibitem{ref22} \href{https://doi.org/10.3390/s24134128}{He W.-N., Huang X.-L. Deterministic Localization for Fully Automatic Operation: A Survey and Experiments // Sensors. — 2024. — Vol. 24, no. 13. — Art. 4128. — DOI 10.3390/s24134128.}
-\bibitem{ref23} Kim D.-K., Kim J., Ko Y.-B. UWB+IMU Sensor Fusion Based Precise Train Localization in Tunnels // The Journal of The Korea Institute of Intelligent Transport Systems. — 2025. — Vol. 24, no. 6. — P. 94–101. — DOI 10.12815/kits.2025.24.6.94. — URL: \url{https://koreascience.kr/article/JAKO202507157642945.do} (дата обращения: 17.12.2026).
-\bibitem{ref24} DLR. RCAS — Railway Collision Avoidance System [Электронный ресурс]. — URL: \url{https://www.dlr.de/en/kn/research-transfer/projects/next-generation-train/rcas-railway-collision-avoidance-system} (дата обращения: 17.12.2026).
-\bibitem{ref25} \href{https://doi.org/10.3390/app10020448}{Wiesmeyr C., Litzenberger M., Waser M. et al. Real-Time Train Tracking from Distributed Acoustic Sensing Data // Applied Sciences. — 2020. — Vol. 10, no. 2. — Art. 448. — DOI 10.3390/app10020448.}
-\bibitem{ref26} ESA NAVISP. Final Presentation of NAVISP EL2-131: EGNSS MATE [Электронный ресурс]. — URL: \url{https://navisp.esa.int/news/article/final-presentation-of-navisp-el2-131-egnss-mate} (дата обращения: 17.12.2026).
-\bibitem{ref27} DLR. DLR localization software facilitates digital railway applications [Электронный ресурс]. — URL: \url{https://www.dlr.de/en/ts/latest/news/2026/innotrans-2026-dlr-localization-software-facilitates-digital-railway-applications} (дата обращения: 17.12.2026).
-\bibitem{ref28} Белякова С. С. Особенности детектирования знаков дорожного движения «Пешеходный переход» // Сборник статей научно-технического семинара кафедры «Инженерной кибернетики» на тему «Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях» / под ред. А. Р. Ефимова. — М. : НИТУ «МИСИС», 2025. — Вып. 3. — С. 41–44. — URL: \url{https://misis.ru/files/-/7030ef7ab572d5227e50a55006446a76/kik_2024_2.pdf} (дата обращения: 19.12.2026).
-\bibitem{ref29} Епифанов К. А. Исследование алгоритмов замыкания цикла в лидарной одометрии // Сборник статей научно-технического семинара кафедры «Инженерной кибернетики» на тему «Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях» / под ред. А. Р. Ефимова. — М. : НИТУ «МИСИС», 2025. — Вып. 3. — С. 57–61. — URL: \url{https://misis.ru/files/-/7030ef7ab572d5227e50a55006446a76/kik_2024_2.pdf} (дата обращения: 19.12.2026).
+\bibitem{ref1} GPS.gov. GPS Accuracy // GPS.gov : [сайт]. — URL: \url{https://archive.gps.gov/systems/gps/performance/accuracy/} (дата обращения: 17.12.2026).
+\bibitem{ref2} Deutsche Bahn, Digitale Schiene Deutschland. Sensors for relative and total Localisation // Digitale Schiene Deutschland : [сайт]. — URL: \url{https://digitale-schiene-deutschland.de/en/sensors-for-relative-and-total-localisation} (дата обращения: 17.12.2026).
+\bibitem{ref3} ESA NAVISP. Managing GNSS Local Effects in the Railway Environment for Advanced Safe Train Positioning // ESA NAVISP : [сайт]. — URL: \url{https://navisp.esa.int/project/111-managing-gnss-local-effects-in-the-railway-environment-for-advanced-safe-train-positioning} (дата обращения: 17.12.2026).
+\bibitem{ref4} \href{https://doi.org/10.5370/KIEE.2025.74.1.170}{ Park, S.-W. Development of a Localization System for a Self-Driving Tram Vehicle / S.-W. Park, H. Jeon, H.-C. Hwang, J.-H. Kwak // Transactions of the Korean Institute of Electrical Engineers. — 2025. — Vol. 74, no. 1. — P. 170–177. — DOI 10.5370/KIEE.2025.74.1.170.}
+\bibitem{ref5} Europe's Rail. Satellite positioning set to enhance train localisation // Europe’s Rail : [сайт]. — URL: \url{https://rail-research.europa.eu/solutions-catalogue/satellite-positioning-set-to-enhance-train-localisation/} (дата обращения: 17.12.2026).
+\bibitem{ref6} Frauscher. Frauscher axle counters: reliable track vacancy detection // Frauscher : [сайт]. — URL: \url{https://www.frauscher.com/en/solutions/train-detection-system/track-vacancy-detection} (дата обращения: 17.12.2026).
+\bibitem{ref7} European Commission. Subsystems and Constituents of the ERTMS // European Commission. Mobility and Transport : [сайт]. — URL: \url{https://transport.ec.europa.eu/transport-modes/rail/ertms/what-ertms-and-how-does-it-work/subsystems-and-constituents-ertms_en} (дата обращения: 17.12.2026).
+\bibitem{ref8} \href{https://doi.org/10.3390/s22062401}{ Olaby, O. Development of a Novel Railway Positioning System Using RFID Technology / O. Olaby, M. Hamadache, D. Soper, P. Winship, R. Dixon // Sensors. — 2022. — Vol. 22, no. 6. — Art. 2401. — DOI 10.3390/s22062401.}
+\bibitem{ref9} \href{https://doi.org/10.1177/09544097231176464}{ Jung, H.-S. Experimental investigation on RFID-odometer-based localization of an automated shunting vehicle / H.-S. Jung, F. Eschmann, C. Schindler // Proceedings of the Institution of Mechanical Engineers, Part F: Journal of Rail and Rapid Transit. — 2024. — Vol. 238, no. 1. — P. 14–23. — DOI 10.1177/09544097231176464.}
+\bibitem{ref10} DLR. IMPACT: Determining the position of trains using a magnetic field // DLR : [сайт]. — URL: \url{https://www.dlr.de/en/kn/research-transfer/projects/next-generation-train/impact} (дата обращения: 17.12.2026).
+\bibitem{ref11} \href{https://doi.org/10.33012/2026.20856}{ Siebler, B. Railway Localization with Magnetic Field Distortions: Calibration, Sensor Fusion, and Evaluation / B. Siebler, A. Lehner, B. Merk, S. Sand, U. D. Hanebeck // Proceedings of ION GNSS+ 2026. — 2026. — P. 872–880. — DOI 10.33012/2026.20856.}
+\bibitem{ref12} European Commission. Decision 2006/679/EC of 28 March 2006. Official Journal of the European Union. L 284, 16.10.2006. Annex B, LZB, p. 95 // Legislation.gov.uk : [сайт]. — URL: \url{https://www.legislation.gov.uk/eudn/2006/679/pdfs/eudn_20060679_adopted_en.pdf} (дата обращения: 17.12.2026).
+\bibitem{ref13} \href{https://doi.org/10.17586/2226-1494-2025-25-4-771-779}{ Али, Б. Оценка точности позиционирования трамвая в кривых на основе данных карты и сегментированных изображений / Б. Али, Р. Н. Садеков // Научно-технический вестник информационных технологий, механики и оптики. — 2025. — Т. 25, № 4. — С. 771–779. — DOI 10.17586/2226-1494-2025-25-4-771-779.}
+\bibitem{ref14} Deutsche Bahn. Sensors4Rail // Digitale Schiene Deutschland : [сайт]. — URL: \url{https://digitale-schiene-deutschland.de/en/projects/Sensors4Rail} (дата обращения: 17.12.2026).
+\bibitem{ref15} Deutsche Bahn. Digital Register // Digitale Schiene Deutschland : [сайт]. — URL: \url{https://digitale-schiene-deutschland.de/en/projects/DigitalRegister} (дата обращения: 17.12.2026).
+\bibitem{ref16} Android Developers. Wi-Fi location: ranging with RTT // Android Developers : [сайт]. — URL: \url{https://developer.android.com/develop/connectivity/wifi/wifi-rtt} (дата обращения: 17.12.2026).
+\bibitem{ref17} MathWorks. Bluetooth Location and Direction Finding. Bluetooth Toolbox // MathWorks : [сайт]. — URL: \url{https://www.mathworks.com/help/bluetooth/ug/bluetooth-direction-finding.html} (дата обращения: 17.12.2026).
+\bibitem{ref18} Silicon Labs. Bluetooth Channel Sounding // Silicon Labs : [сайт]. — URL: \url{https://www.silabs.com/wireless/bluetooth/channel-sounding} (дата обращения: 17.12.2026).
+\bibitem{ref19} MathWorks. NR Positioning Using PRS. 5G Toolbox // MathWorks : [сайт]. — URL: \url{https://www.mathworks.com/help/5g/ug/nr-prs-positioning.html} (дата обращения: 17.12.2026).
+\bibitem{ref20} FiRa Consortium. FiRa Certification Program: UWB Interop and Compliance // FiRa Consortium : [сайт]. — URL: \url{https://www.firaconsortium.org/certifications/certification-program} (дата обращения: 17.12.2026).
+\bibitem{ref21} Decawave. APS006. Channel Effects on Communications Range and Time Stamp Accuracy in DW1000 Based Systems. Version 1.03, 18 July 2018 // Qorvo Tech Forum : [сайт]. — URL: \url{https://forum.qorvo.com/uploads/short-url/bVkGY18xEsijUq0OAm6iU64JeqF.pdf} (дата обращения: 17.12.2026).
+\bibitem{ref22} \href{https://doi.org/10.3390/s24134128}{ He, W.-N. Deterministic Localization for Fully Automatic Operation: A Survey and Experiments / W.-N. He, X.-L. Huang // Sensors. — 2024. — Vol. 24, no. 13. — Art. 4128. — DOI 10.3390/s24134128.}
+\newpage\balance
+\bibitem{ref23} Kim, D.-K. UWB+IMU Sensor Fusion Based Precise Train Localization in Tunnels / D.-K. Kim, J. Kim, Y.-B. Ko // The Journal of The Korea Institute of Intelligent Transport Systems. — 2025. — Vol. 24, no. 6. — P. 94–101. — DOI \href{https://doi.org/10.12815/kits.2025.24.6.94}{10.12815/kits.2025.24.6.94}.
+\bibitem{ref24} DLR. RCAS — Railway Collision Avoidance System // DLR : [сайт]. — URL: \url{https://www.dlr.de/en/kn/research-transfer/projects/next-generation-train/rcas-railway-collision-avoidance-system} (дата обращения: 17.12.2026).
+\bibitem{ref25} \href{https://doi.org/10.3390/app10020448}{ Wiesmeyr, C. Real-Time Train Tracking from Distributed Acoustic Sensing Data / C. Wiesmeyr, M. Litzenberger, M. Waser, A. Papp, H. Garn, G. Neunteufel, H. Döller // Applied Sciences. — 2020. — Vol. 10, no. 2. — Art. 448. — DOI 10.3390/app10020448.}
+\bibitem{ref26} ESA NAVISP. Final Presentation of NAVISP EL2-131: EGNSS MATE // ESA NAVISP : [сайт]. — URL: \url{https://navisp.esa.int/news/article/final-presentation-of-navisp-el2-131-egnss-mate} (дата обращения: 17.12.2026).
+\bibitem{ref27} DLR. DLR localization software facilitates digital railway applications // DLR : [сайт]. — URL: \url{https://www.dlr.de/en/ts/latest/news/2026/innotrans-2026-dlr-localization-software-facilitates-digital-railway-applications} (дата обращения: 17.12.2026).
+\bibitem{ref28} Кирвяков, В. О. Исследование возможности детектирования дорожных знаков / В. О. Кирвяков // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : сборник статей научно-технического семинара студентов кафедры «Инженерной кибернетики», Москва, 30 декабря 2023 года. Выпуск 1. — Москва : Национальный исследовательский технологический университет «МИСИС», 2023. — С. 145–150. — EDN YUWXWU.
+\bibitem{ref29} Кожухов, А. А. Построение карты пространства вокруг автомобиля на основе видеопоследовательности / А. А. Кожухов, П. Д. Хонер // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : сборник статей научно-технического семинара студентов кафедры «Инженерной кибернетики», Москва, 30 декабря 2023 года. Выпуск 1. — Москва : Национальный исследовательский технологический университет «МИСИС», 2023. — С. 22–27. — EDN BXVECN.
+\bibitem{ref30} Шульгин, М. А. Исходный текст статьи и рисунки к исследованию дальномерных измерений / М. А. Шульгин // GitHub : [сайт]. — URL: \url{https://github.com/shulginma/UWB-antennas} (дата обращения: 21.12.2026).
+\bibitem{ref31} Шульгин, М. А. Набор данных первого опыта с платами DW3000 / М. А. Шульгин // GitHub : [сайт]. — URL: \url{https://github.com/shulginma/UWB-antennas/tree/main/data} (дата обращения: 19.12.2026).
 \end{thebibliography}
 
 \end{document}
